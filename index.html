@@ -256,10 +256,7 @@
         document.getElementById('ahpForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
-            if(GOOGLE_SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbzEJw0QRKnuzmksUvtaMDG6nvkA_87h8YhsoNDAvEZEhrWMspF3m5tApTowW8CugIMDQw/exec') {
-                alert('錯誤：尚未設定後端網址。請聯繫管理員。');
-                return;
-            }
+           
 
             const btn = document.getElementById('submitBtn');
             const loading = document.getElementById('loading');
