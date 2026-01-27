@@ -4,22 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>IPC 機構件綠色材料選擇決策 | 專家問卷</title>
-    <!-- 引入 Noto Serif (標題) 與 Noto Sans (內文) -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* --- v11.0 經典雜誌配色 --- */
+            /* --- v14.0 經典雜誌配色 (修正版) --- */
             --bg-body: #fdfbf7;
             --bg-card: #ffffff;
             
-            --primary-ink: #1a3c34;     /* 古典墨綠 */
-            --secondary-ink: #4b5c56;
+            --primary-ink: #1a3c34;     /* 深墨綠 (主色) */
+            --secondary-ink: #374151;   /* 深灰 (文字) */
             
-            --accent-bronze: #b08d55;   /* 古銅金 */
-            --accent-soft: #e8e0cf;
+            --accent-bronze: #b48b48;   /* 古銅金 (強調色) */
+            --border-color: #9ca3af;    /* 清晰邊框 */
             
-            --border-color: #c4c4c4;
-            --shadow-soft: 0 4px 20px rgba(26, 60, 52, 0.06);
+            --shadow-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -33,10 +31,10 @@
 
         h1, h2, h3, .serif { font-family: 'Noto Serif TC', serif; }
 
-        /* --- 頁首設計 --- */
+        /* --- 頁首 --- */
         .header {
             background-color: var(--primary-ink);
-            background-image: linear-gradient(180deg, #142e28 0%, var(--primary-ink) 100%);
+            background-image: linear-gradient(180deg, #0f241f 0%, var(--primary-ink) 100%);
             color: #f1f1f1;
             padding: 50px 20px 80px;
             text-align: center;
@@ -47,26 +45,22 @@
             letter-spacing: 1px; line-height: 1.4; 
         }
         .header h2 { 
-            font-size: 1.1rem; font-weight: 400; color: #dcece8; 
+            font-size: 1.1rem; font-weight: 400; color: #d1d5db; 
             margin-bottom: 25px; font-family: 'Noto Sans TC'; letter-spacing: 0.5px;
         }
 
         .header-meta {
             display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 15px;
-            background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 4px;
-            border: 1px solid rgba(255,255,255,0.25); font-size: 0.9rem; color: #f0f0f0;
+            background: rgba(255,255,255,0.15); padding: 10px 20px; border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.3); font-size: 0.9rem; color: #f3f4f6;
         }
         .meta-item::before { content: '•'; margin-right: 10px; color: var(--accent-bronze); }
         .meta-item:first-child::before { display: none; }
 
-        /* --- 主容器 (加寬版面) --- */
-        .container { 
-            max-width: 1000px; /* 從 900 加寬到 1000 */
-            margin: -50px auto 40px; padding: 0 20px; position: relative; z-index: 2; 
-        }
+        .container { max-width: 1000px; margin: -50px auto 40px; padding: 0 20px; position: relative; z-index: 2; }
         
         .card {
-            background: var(--bg-card); border-radius: 6px; padding: 40px; margin-bottom: 30px;
+            background: var(--bg-card); border-radius: 8px; padding: 40px; margin-bottom: 30px;
             box-shadow: var(--shadow-soft); border: 1px solid var(--border-color);
         }
 
@@ -81,18 +75,19 @@
         .text-content { font-size: 1rem; color: var(--secondary-ink); text-align: justify; margin-bottom: 20px; }
         
         .highlight-box { 
-            background: #fffefb; border-left: 4px solid var(--accent-bronze); border: 1px solid #e0e0e0; border-left-width: 4px;
+            background: #fffbf0; border-left: 4px solid var(--accent-bronze); border: 1px solid #e5e7eb; border-left-width: 4px;
             padding: 15px; margin: 15px 0; color: var(--primary-ink); font-size: 0.95rem;
         }
 
+        /* --- 表單元件 --- */
         .form-label { display: block; font-weight: 700; margin-bottom: 10px; color: var(--primary-ink); font-size: 1.05rem; }
         
         .form-input { 
-            width: 100%; padding: 12px; border: 1px solid #999;
+            width: 100%; padding: 12px; border: 1px solid var(--border-color);
             border-radius: 4px; font-size: 1rem; font-family: 'Noto Sans TC';
-            background: #fff; transition: border-color 0.3s;
+            background: #fff; transition: border-color 0.2s; color: #333;
         }
-        .form-input:focus { outline: none; border-color: var(--accent-bronze); box-shadow: 0 0 0 2px rgba(176, 141, 85, 0.2); }
+        .form-input:focus { outline: none; border-color: var(--primary-ink); box-shadow: 0 0 0 2px rgba(26, 60, 52, 0.2); }
 
         .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
         .tile-option { position: relative; cursor: pointer; }
@@ -100,65 +95,63 @@
         
         .tile-content {
             display: block; padding: 12px 15px; 
-            border: 1px solid #aaa; 
+            border: 1px solid var(--border-color);
             border-radius: 6px; text-align: center; color: var(--secondary-ink); 
             transition: all 0.2s; background: white; font-weight: 500;
         }
         .tile-option input:checked + .tile-content {
-            background-color: var(--primary-ink); color: #fdfdfd; border-color: var(--primary-ink);
-            box-shadow: 0 4px 10px rgba(26,60,52,0.25);
+            background-color: var(--primary-ink); color: #fff; border-color: var(--primary-ink);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2); font-weight: 700;
         }
         .tile-option:active .tile-content { transform: scale(0.98); }
 
+        /* --- AHP 尺度表 --- */
         .scale-table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center; font-size: 0.9rem; border: 1px solid var(--border-color); }
-        .scale-table th { background: var(--primary-ink); color: #fdfdfd; padding: 10px; font-weight: 500; letter-spacing: 1px; }
+        .scale-table th { background: var(--primary-ink); color: #fff; padding: 10px; font-weight: 500; letter-spacing: 1px; }
         .scale-table td { border: 1px solid var(--border-color); padding: 8px; color: var(--secondary-ink); }
         .scale-val { font-weight: 900; color: var(--primary-ink); font-family: 'Noto Serif TC'; }
 
+        /* --- AHP 評估區 --- */
         .ahp-block-header {
-            background: #fcfcf9; padding: 20px; border-radius: 6px; margin-bottom: 20px; border: 1px solid var(--border-color);
+            background: #fcfcfc; padding: 20px; border-radius: 6px; margin-bottom: 20px; border: 1px solid var(--border-color);
         }
         .def-item { margin-bottom: 8px; font-size: 0.9rem; line-height: 1.5; }
         .def-code { font-weight: 800; color: var(--accent-bronze); margin-right: 5px; font-family: 'Noto Serif TC'; }
         .def-title { font-weight: 700; color: var(--primary-ink); margin-right: 5px; }
         
         .ahp-question-card {
-            border-bottom: 1px dashed #bbb; padding: 30px 0;
+            border-bottom: 1px dashed #ccc; padding: 30px 0;
         }
         .ahp-question-card:last-child { border-bottom: none; }
 
-        /* --- 修正：拉開構面間距，強化 VS --- */
         .comparison-header {
             display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
         }
         .side-label {
-            font-weight: 700; color: var(--primary-ink); font-size: 1.1rem; /* 字體加大 */
-            width: 42%; /* 寬度稍微縮小，留給中間 */
-            line-height: 1.4;
+            font-weight: 700; color: var(--primary-ink); font-size: 1.1rem; width: 42%; line-height: 1.4;
         }
         .side-left { text-align: right; }
         .side-right { text-align: left; }
         
-        /* 強化 VS 標示 */
         .vs-label { 
             font-size: 1rem; color: var(--accent-bronze); font-weight: 700; 
             padding: 5px 15px; font-family: 'Noto Serif TC'; letter-spacing: 1px;
             border: 1px solid #ddd; border-radius: 20px; background: #fdfbf7;
         }
 
-        /* --- 修正：補回頂部箭頭提示 --- */
+        /* 電腦版箭頭提示 */
         .rating-header {
             display: flex; justify-content: space-between; margin-bottom: 10px; 
-            font-size: 0.85rem; color: var(--secondary-ink); font-weight: 500;
-            padding: 0 10px;
+            font-size: 0.85rem; color: var(--secondary-ink); font-weight: 700;
+            padding: 0 12px;
         }
-        .header-left { color: var(--accent-bronze); }  /* 配合古銅金 */
-        .header-right { color: var(--primary-ink); }    /* 配合墨綠 */
+        .header-left { color: var(--accent-bronze); }
+        .header-right { color: var(--primary-ink); }
 
         /* 評分容器 */
         .rating-container {
             display: flex; justify-content: space-between; align-items: center;
-            background: white; border-radius: 50px; padding: 12px 10px; border: 1px solid #aaa;
+            background: white; border-radius: 50px; padding: 15px 10px; border: 1px solid var(--border-color);
         }
 
         .rating-option {
@@ -168,26 +161,35 @@
         .rating-option::after { content: ''; position: absolute; top: -15px; bottom: -15px; left: 0; right: 0; }
 
         .num-label {
-            font-size: 0.95rem; margin-bottom: 8px; font-weight: 700; color: #333; font-family: 'Roboto';
+            font-size: 1rem; margin-bottom: 8px; font-weight: 700; color: #111; font-family: 'Roboto';
         }
         
         .rating-option input {
-            appearance: none; width: 22px; height: 22px; 
-            border: 2px solid #bbb; 
+            appearance: none; width: 24px; height: 24px; 
+            border: 2px solid var(--border-color); 
             border-radius: 50%; background: white; transition: all 0.2s;
             display: grid; place-content: center;
         }
         
+        /* 實心樣式 */
         .rating-option input::before {
-            content: ""; width: 10px; height: 10px; border-radius: 50%;
+            content: ""; width: 12px; height: 12px; border-radius: 50%;
             transform: scale(0); transition: 0.2s transform ease-in-out;
             background-color: var(--accent-bronze);
         }
 
-        .rating-option input:checked {
-            border-color: var(--accent-bronze);
-        }
-        .rating-option input:checked::before { transform: scale(1); }
+        /* 左側選中 (古銅金) */
+        .rating-option.group-a input:checked { border-color: var(--accent-bronze); }
+        .rating-option.group-a input:checked::before { background-color: var(--accent-bronze); transform: scale(1); }
+        
+        /* 中間選中 (深灰) */
+        .rating-option.group-mid input:checked { border-color: #555; }
+        .rating-option.group-mid input:checked::before { background-color: #555; transform: scale(1); }
+
+        /* 右側選中 (墨綠) */
+        .rating-option.group-b input:checked { border-color: var(--primary-ink); }
+        .rating-option.group-b input:checked::before { background-color: var(--primary-ink); transform: scale(1); }
+
         .rating-option input:checked + .num-label { color: var(--primary-ink); }
 
         .btn-submit {
@@ -199,44 +201,56 @@
         .btn-submit:active { transform: scale(0.98); background: #0e231e; }
         .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
 
-        /* 手機 RWD */
+        /* --- 📱 手機 RWD 修正版 (確保順序正確) --- */
         @media (max-width: 600px) {
-            .header { padding: 40px 20px 70px; }
+            .header { padding: 40px 20px 60px; }
             .card { padding: 25px 20px; }
-            .container { padding: 0 15px; } /* 手機版邊距 */
+            .container { padding: 0 15px; }
             
             .comparison-header {
                 flex-direction: column; gap: 10px; align-items: flex-start; margin-bottom: 20px;
-                background: #f5f5f3; padding: 15px; border-radius: 8px; border: 1px solid #ddd;
+                background: #fdfbf7; padding: 15px; border-radius: 8px; border: 1px solid var(--border-color);
             }
             .side-label { width: 100%; text-align: left; font-size: 1.1rem; }
-            .side-left::before { content: 'A. '; color: var(--accent-bronze); font-family: 'Roboto'; }
-            .side-right::before { content: 'B. '; color: var(--accent-bronze); font-family: 'Roboto'; }
+            .side-left { color: var(--accent-bronze); border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 8px; }
+            .side-left::before { content: '🅰 '; }
+            .side-right { color: var(--primary-ink); }
+            .side-right::before { content: '🅱 '; }
             .vs-label { display: none; }
             
-            /* 手機版隱藏上方的箭頭提示，改用下方文字 */
             .rating-header { display: none; }
 
+            /* Grid 佈局：保證 A在上, 1在中, B在下 */
             .rating-container {
                 border-radius: 8px; background: transparent; border: none; padding: 0;
-                display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+                display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
             }
+            
             .rating-option {
-                width: 18%; background: white; border: 1px solid #ccc; border-radius: 6px; padding: 10px 0;
+                width: 23%; /* 一排4個 (9,7,5,3) */
+                background: white; border: 1px solid #ccc; border-radius: 6px; padding: 10px 0; margin-bottom: 5px;
             }
-            .rating-option.opt-mid { width: 100%; order: 0; background: #fafafa; margin-bottom: 5px; }
             
-            .rating-option:nth-child(1) { order: 1; border-top: 3px solid var(--accent-bronze); }
-            .rating-option:nth-child(2) { order: 2; border-top: 3px solid var(--accent-bronze); }
-            .rating-option:nth-child(3) { order: 3; border-top: 3px solid var(--accent-bronze); }
-            .rating-option:nth-child(4) { order: 4; border-top: 3px solid var(--accent-bronze); }
+            /* 中間選項 (1) 強制佔滿整行 */
+            .rating-option.opt-mid { 
+                width: 100%; margin: 10px 0; background: #f3f4f6; border-color: #bbb;
+                display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px;
+            }
+            .rating-option.opt-mid .num-label { margin: 0; font-size: 1.1rem; }
+            .rating-option.opt-mid::after { content: '(同等重要)'; position: static; font-size: 0.9rem; color: #666; font-weight: normal; }
+
+            /* 修正順序：不使用 order，直接依 HTML 結構流動 (因為我們把 1 放在中間了) */
+            /* HTML 結構：9,7,5,3 (A) -> 1 (Mid) -> 3,5,7,9 (B) */
             
-            .rating-option:nth-child(6) { order: 5; border-bottom: 3px solid var(--primary-ink); }
-            .rating-option:nth-child(7) { order: 6; border-bottom: 3px solid var(--primary-ink); }
-            .rating-option:nth-child(8) { order: 7; border-bottom: 3px solid var(--primary-ink); }
-            .rating-option:nth-child(9) { order: 8; border-bottom: 3px solid var(--primary-ink); }
+            /* 上半部 A 區 (古銅金邊框) */
+            .rating-option.group-a { border-top: 4px solid var(--accent-bronze); }
             
-            .rating-group-label { display: block !important; width: 100%; text-align: center; margin-bottom: 5px; font-size: 0.85rem; color: #888; order: -1; }
+            /* 下半部 B 區 (墨綠邊框) */
+            .rating-option.group-b { border-bottom: 4px solid var(--primary-ink); }
+            
+            /* 提示文字 */
+            .mobile-hint-top { width: 100%; text-align: center; color: var(--accent-bronze); font-weight: 700; margin-bottom: 5px; font-size: 0.9rem; }
+            .mobile-hint-btm { width: 100%; text-align: center; color: var(--primary-ink); font-weight: 700; margin-top: 5px; font-size: 0.9rem; }
         }
 
         #loading {
@@ -290,8 +304,6 @@
                     <input type="text" name="company" class="form-input" placeholder="可填寫公司名稱或僅填「IPC製造業」" required>
                 </div>
 
-                <!-- 移除 "中文職稱" 欄位 -->
-
                 <div class="form-group" style="margin-bottom: 25px;">
                     <label class="form-label">2. 主要職能領域</label>
                     <div class="tile-grid">
@@ -304,7 +316,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">3. 產業年資</label> <!-- 修改標題文字 -->
+                    <label class="form-label">3. 產業年資</label>
                     <div class="tile-grid">
                         <label class="tile-option"><input type="radio" name="experience" value="5-10年" required><span class="tile-content">5-10 年</span></label>
                         <label class="tile-option"><input type="radio" name="experience" value="11-15年"><span class="tile-content">11-15 年</span></label>
@@ -336,7 +348,7 @@
                     if (definitions && definitions.length > 0) {
                         defHtml = `<div class="ahp-block-header">`;
                         definitions.forEach(def => {
-                            defHtml += `<div class="def-item"><span class="def-code">${def.code}</span><span class="def-title">${def.title}</span><span style="color:#666;">${def.desc}</span></div>`;
+                            defHtml += `<div class="def-item"><span class="def-code">${def.code}</span><span class="def-title">${def.title}</span><span style="color:#555;">${def.desc}</span></div>`;
                         });
                         defHtml += `</div>`;
                     }
@@ -356,35 +368,33 @@
                                 <div class="side-label side-right">${q.right}</div>
                             </div>
                             
-                            <!-- 電腦版箭頭提示 -->
+                            <!-- 電腦版提示 -->
                             <div class="rating-header">
                                 <span class="header-left">◀ 構面 A 較重要</span>
                                 <span class="header-right">構面 B 較重要 ▶</span>
                             </div>
 
                             <div class="rating-container">
+                                <!-- 手機版頂部文字 -->
+                                <div class="mobile-hint-top mobile-only" style="display:none;">⬆ A 較重要 (古銅色)</div>
+
                                 <!-- 左側 A (9-3) -->
-                                <label class="rating-option"><span class="num-label">9</span><input type="radio" name="${q.id}" value="9" required></label>
-                                <label class="rating-option"><span class="num-label">7</span><input type="radio" name="${q.id}" value="7"></label>
-                                <label class="rating-option"><span class="num-label">5</span><input type="radio" name="${q.id}" value="5"></label>
-                                <label class="rating-option"><span class="num-label">3</span><input type="radio" name="${q.id}" value="3"></label>
+                                <label class="rating-option group-a"><span class="num-label">9</span><input type="radio" name="${q.id}" value="9" required></label>
+                                <label class="rating-option group-a"><span class="num-label">7</span><input type="radio" name="${q.id}" value="7"></label>
+                                <label class="rating-option group-a"><span class="num-label">5</span><input type="radio" name="${q.id}" value="5"></label>
+                                <label class="rating-option group-a"><span class="num-label">3</span><input type="radio" name="${q.id}" value="3"></label>
                                 
-                                <!-- 中間 -->
-                                <label class="rating-option opt-mid"><span class="num-label">1</span><input type="radio" name="${q.id}" value="1"></label>
+                                <!-- 中間 (1) -->
+                                <label class="rating-option group-mid opt-mid"><span class="num-label">1</span><input type="radio" name="${q.id}" value="1"></label>
                                 
                                 <!-- 右側 B (3-9) -->
-                                <label class="rating-option"><span class="num-label">3</span><input type="radio" name="${q.id}" value="0.333"></label>
-                                <label class="rating-option"><span class="num-label">5</span><input type="radio" name="${q.id}" value="0.2"></label>
-                                <label class="rating-option"><span class="num-label">7</span><input type="radio" name="${q.id}" value="0.142"></label>
-                                <label class="rating-option"><span class="num-label">9</span><input type="radio" name="${q.id}" value="0.111"></label>
-                            </div>
-                            
-                            <!-- 手機版文字 (僅 CSS 控制顯示) -->
-                            <div class="rating-group-label mobile-only" style="display:none;">
-                                <div style="display:flex; justify-content:space-between; width:100%;">
-                                    <span style="color:var(--accent-bronze);">⬆ A 重要</span>
-                                    <span style="color:var(--primary-ink);">B 重要 ⬇</span>
-                                </div>
+                                <label class="rating-option group-b"><span class="num-label">3</span><input type="radio" name="${q.id}" value="0.333"></label>
+                                <label class="rating-option group-b"><span class="num-label">5</span><input type="radio" name="${q.id}" value="0.2"></label>
+                                <label class="rating-option group-b"><span class="num-label">7</span><input type="radio" name="${q.id}" value="0.142"></label>
+                                <label class="rating-option group-b"><span class="num-label">9</span><input type="radio" name="${q.id}" value="0.111"></label>
+
+                                <!-- 手機版底部文字 -->
+                                <div class="mobile-hint-btm mobile-only" style="display:none;">B 較重要 (墨綠色) ⬇</div>
                             </div>
                         </div>`;
                     });
@@ -475,7 +485,7 @@
     </div>
 
     <script>
-        // 您的最新 Google Script URL (v11.0 updated)
+        // 您的最新 Google Script URL (v13.0 verified)
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr1usXXyX027WVrm1PyvvPp1cuvQ17YTc680SEdpw-EC3TqDU66q-G-zyIv-NKeU3wkg/exec';
 
         document.getElementById('ahpForm').addEventListener('submit', function(e) {
@@ -523,3 +533,5 @@
     </script>
 </body>
 </html>
+
+
