@@ -4,204 +4,244 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>IPC 機構件綠色材料選擇決策 | 專家問卷</title>
+    <!-- 引入 Noto Serif (標題) 與 Noto Sans (內文) -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* --- 雜誌風格配色 (Magazine Palette) --- */
-            --bg-color: #f9f8f4;
-            --card-bg: #ffffff;
-            --primary-ink: #1a3c34;
-            --secondary-ink: #4a5d57;
-            --accent-gold: #c5a065;
-            --accent-green: #508d69;
-            --border-color: #e6e4dc;
-            --shadow-soft: 0 4px 20px rgba(26, 60, 52, 0.05);
+            /* --- v11.0 經典雜誌配色 --- */
+            --bg-body: #fdfbf7;
+            --bg-card: #ffffff;
+            
+            --primary-ink: #1a3c34;     /* 古典墨綠 */
+            --secondary-ink: #4b5c56;
+            
+            --accent-bronze: #b08d55;   /* 古銅金 */
+            --accent-soft: #e8e0cf;
+            
+            --border-color: #c4c4c4;
+            --shadow-soft: 0 4px 20px rgba(26, 60, 52, 0.06);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
         body {
             font-family: 'Noto Sans TC', sans-serif;
-            background-color: var(--bg-color);
+            background-color: var(--bg-body);
             color: var(--primary-ink);
             line-height: 1.7;
         }
 
         h1, h2, h3, .serif { font-family: 'Noto Serif TC', serif; }
 
-        /* --- 頁首 --- */
+        /* --- 頁首設計 --- */
         .header {
             background-color: var(--primary-ink);
-            background-image: linear-gradient(180deg, rgba(26,60,52,0.95), var(--primary-ink));
+            background-image: linear-gradient(180deg, #142e28 0%, var(--primary-ink) 100%);
             color: #f1f1f1;
             padding: 50px 20px 80px;
             text-align: center;
-            border-bottom: 5px solid var(--accent-gold);
+            border-bottom: 5px solid var(--accent-bronze);
         }
-        .header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
-        .header h2 { font-size: 1rem; font-weight: 400; color: #a3b8b3; margin-bottom: 25px; font-family: 'Noto Sans TC'; }
+        .header h1 { 
+            font-size: 1.8rem; font-weight: 700; margin-bottom: 12px; 
+            letter-spacing: 1px; line-height: 1.4; 
+        }
+        .header h2 { 
+            font-size: 1.1rem; font-weight: 400; color: #dcece8; 
+            margin-bottom: 25px; font-family: 'Noto Sans TC'; letter-spacing: 0.5px;
+        }
 
         .header-meta {
-            display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-            background: rgba(255,255,255,0.1); padding: 10px 15px; border-radius: 4px;
-            border: 1px solid rgba(255,255,255,0.2); font-size: 0.85rem; color: #e2e8f0;
+            display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 15px;
+            background: rgba(255,255,255,0.1); padding: 10px 20px; border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.25); font-size: 0.9rem; color: #f0f0f0;
         }
-        .meta-item::before { content: '•'; margin-right: 8px; color: var(--accent-gold); }
+        .meta-item::before { content: '•'; margin-right: 10px; color: var(--accent-bronze); }
         .meta-item:first-child::before { display: none; }
 
-        .container { max-width: 900px; margin: -50px auto 40px; padding: 0 15px; position: relative; z-index: 2; }
+        /* --- 主容器 (加寬版面) --- */
+        .container { 
+            max-width: 1000px; /* 從 900 加寬到 1000 */
+            margin: -50px auto 40px; padding: 0 20px; position: relative; z-index: 2; 
+        }
         
         .card {
-            background: var(--card-bg); border-radius: 8px; padding: 30px; margin-bottom: 25px;
+            background: var(--bg-card); border-radius: 6px; padding: 40px; margin-bottom: 30px;
             box-shadow: var(--shadow-soft); border: 1px solid var(--border-color);
         }
 
         .section-title {
-            font-family: 'Noto Serif TC', serif; font-size: 1.25rem; color: var(--primary-ink); font-weight: 700;
-            margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border-color); position: relative;
+            font-family: 'Noto Serif TC', serif; font-size: 1.3rem; color: var(--primary-ink); font-weight: 700;
+            margin-bottom: 25px; padding-bottom: 12px; border-bottom: 2px solid var(--border-color); position: relative;
         }
-        .section-title::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--accent-gold); }
+        .section-title::after { 
+            content: ''; position: absolute; bottom: -2px; left: 0; width: 60px; height: 2px; background: var(--accent-bronze); 
+        }
 
-        .text-content { font-size: 0.95rem; color: var(--secondary-ink); text-align: justify; margin-bottom: 15px; }
-        .highlight-box { background: #f4fcf7; border-left: 4px solid var(--accent-green); padding: 12px; margin: 15px 0; color: #2d4a3e; font-size: 0.9rem; }
+        .text-content { font-size: 1rem; color: var(--secondary-ink); text-align: justify; margin-bottom: 20px; }
+        
+        .highlight-box { 
+            background: #fffefb; border-left: 4px solid var(--accent-bronze); border: 1px solid #e0e0e0; border-left-width: 4px;
+            padding: 15px; margin: 15px 0; color: var(--primary-ink); font-size: 0.95rem;
+        }
 
-        /* --- 專家背景 (Tile) --- */
-        .form-label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--primary-ink); font-size: 1rem; }
-        .form-input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
-        .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } /* 手機每行更多個 */
+        .form-label { display: block; font-weight: 700; margin-bottom: 10px; color: var(--primary-ink); font-size: 1.05rem; }
+        
+        .form-input { 
+            width: 100%; padding: 12px; border: 1px solid #999;
+            border-radius: 4px; font-size: 1rem; font-family: 'Noto Sans TC';
+            background: #fff; transition: border-color 0.3s;
+        }
+        .form-input:focus { outline: none; border-color: var(--accent-bronze); box-shadow: 0 0 0 2px rgba(176, 141, 85, 0.2); }
+
+        .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
         .tile-option { position: relative; cursor: pointer; }
         .tile-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+        
         .tile-content {
-            display: flex; align-items: center; justify-content: center; padding: 12px 5px;
-            border: 1px solid #d1d5db; border-radius: 6px; text-align: center; color: var(--secondary-ink);
-            transition: all 0.2s; background: white; font-weight: 500; font-size: 0.9rem; min-height: 50px;
+            display: block; padding: 12px 15px; 
+            border: 1px solid #aaa; 
+            border-radius: 6px; text-align: center; color: var(--secondary-ink); 
+            transition: all 0.2s; background: white; font-weight: 500;
         }
         .tile-option input:checked + .tile-content {
-            background-color: var(--primary-ink); color: white; border-color: var(--primary-ink);
-            box-shadow: 0 4px 10px rgba(26,60,52,0.2);
+            background-color: var(--primary-ink); color: #fdfdfd; border-color: var(--primary-ink);
+            box-shadow: 0 4px 10px rgba(26,60,52,0.25);
         }
+        .tile-option:active .tile-content { transform: scale(0.98); }
 
-        /* --- AHP 尺度表 --- */
-        .scale-table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center; font-size: 0.85rem; }
-        .scale-table th { background: var(--primary-ink); color: #e5e7eb; padding: 8px; font-weight: 500; }
-        .scale-table td { border: 1px solid var(--border-color); padding: 6px; color: var(--secondary-ink); }
-        .scale-val { font-weight: 900; color: var(--primary-ink); }
+        .scale-table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center; font-size: 0.9rem; border: 1px solid var(--border-color); }
+        .scale-table th { background: var(--primary-ink); color: #fdfdfd; padding: 10px; font-weight: 500; letter-spacing: 1px; }
+        .scale-table td { border: 1px solid var(--border-color); padding: 8px; color: var(--secondary-ink); }
+        .scale-val { font-weight: 900; color: var(--primary-ink); font-family: 'Noto Serif TC'; }
 
-        /* --- AHP 評估區 (RWD 核心重構) --- */
         .ahp-block-header {
-            background: #f7f6f2; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid var(--border-color);
+            background: #fcfcf9; padding: 20px; border-radius: 6px; margin-bottom: 20px; border: 1px solid var(--border-color);
         }
-        .def-item { margin-bottom: 8px; font-size: 0.85rem; line-height: 1.4; }
-        .def-code { font-weight: 800; color: var(--accent-gold); margin-right: 5px; }
+        .def-item { margin-bottom: 8px; font-size: 0.9rem; line-height: 1.5; }
+        .def-code { font-weight: 800; color: var(--accent-bronze); margin-right: 5px; font-family: 'Noto Serif TC'; }
         .def-title { font-weight: 700; color: var(--primary-ink); margin-right: 5px; }
-
-        /* 題目容器 */
+        
         .ahp-question-card {
-            border-bottom: 1px solid #eee;
-            padding: 20px 0;
+            border-bottom: 1px dashed #bbb; padding: 30px 0;
         }
         .ahp-question-card:last-child { border-bottom: none; }
 
-        /* 標題區 (左右/上下) */
+        /* --- 修正：拉開構面間距，強化 VS --- */
         .comparison-header {
-            display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
         }
         .side-label {
-            font-weight: 700; color: var(--primary-ink); font-size: 1rem; width: 45%;
+            font-weight: 700; color: var(--primary-ink); font-size: 1.1rem; /* 字體加大 */
+            width: 42%; /* 寬度稍微縮小，留給中間 */
+            line-height: 1.4;
         }
         .side-left { text-align: right; }
         .side-right { text-align: left; }
-        .vs-label { font-size: 0.8rem; color: #999; font-weight: normal; }
+        
+        /* 強化 VS 標示 */
+        .vs-label { 
+            font-size: 1rem; color: var(--accent-bronze); font-weight: 700; 
+            padding: 5px 15px; font-family: 'Noto Serif TC'; letter-spacing: 1px;
+            border: 1px solid #ddd; border-radius: 20px; background: #fdfbf7;
+        }
 
-        /* 評分選項區 (Flexbox) */
+        /* --- 修正：補回頂部箭頭提示 --- */
+        .rating-header {
+            display: flex; justify-content: space-between; margin-bottom: 10px; 
+            font-size: 0.85rem; color: var(--secondary-ink); font-weight: 500;
+            padding: 0 10px;
+        }
+        .header-left { color: var(--accent-bronze); }  /* 配合古銅金 */
+        .header-right { color: var(--primary-ink); }    /* 配合墨綠 */
+
+        /* 評分容器 */
         .rating-container {
             display: flex; justify-content: space-between; align-items: center;
-            background: #f8fafc; border-radius: 8px; padding: 10px 5px;
+            background: white; border-radius: 50px; padding: 12px 10px; border: 1px solid #aaa;
         }
 
         .rating-option {
             display: flex; flex-direction: column; align-items: center; cursor: pointer;
             width: 11%; position: relative;
         }
-        /* 隱形觸控擴大 */
-        .rating-option::after { content: ''; position: absolute; top: -10px; bottom: -10px; left: 0; right: 0; }
+        .rating-option::after { content: ''; position: absolute; top: -15px; bottom: -15px; left: 0; right: 0; }
 
         .num-label {
-            font-size: 0.85rem; margin-bottom: 4px; font-weight: 700; color: #333; font-family: 'Roboto';
+            font-size: 0.95rem; margin-bottom: 8px; font-weight: 700; color: #333; font-family: 'Roboto';
         }
+        
         .rating-option input {
-            appearance: none; width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; background: white;
+            appearance: none; width: 22px; height: 22px; 
+            border: 2px solid #bbb; 
+            border-radius: 50%; background: white; transition: all 0.2s;
+            display: grid; place-content: center;
         }
+        
+        .rating-option input::before {
+            content: ""; width: 10px; height: 10px; border-radius: 50%;
+            transform: scale(0); transition: 0.2s transform ease-in-out;
+            background-color: var(--accent-bronze);
+        }
+
         .rating-option input:checked {
-            border-color: var(--primary-ink); background: var(--primary-ink); transform: scale(1.1);
+            border-color: var(--accent-bronze);
         }
+        .rating-option input:checked::before { transform: scale(1); }
+        .rating-option input:checked + .num-label { color: var(--primary-ink); }
 
-        /* --- 📱 手機版 RWD 優化 (Magic Happens Here) --- */
-        @media (max-width: 600px) {
-            .header { padding: 40px 15px 60px; }
-            .card { padding: 20px 15px; }
-            
-            /* 轉為垂直堆疊佈局 */
-            .comparison-header {
-                flex-direction: column; gap: 8px; align-items: flex-start; margin-bottom: 20px;
-                background: #f1f5f9; padding: 15px; border-radius: 8px;
-            }
-            .side-label { width: 100%; text-align: left; font-size: 1.05rem; }
-            .side-left::before { content: '🅰 '; color: var(--accent-gold); }
-            .side-right::before { content: '🅱 '; color: var(--accent-green); }
-            
-            .vs-label { display: none; } /* 手機版不需要 VS 字樣 */
-
-            /* 評分區改為網格佈局 */
-            .rating-container {
-                display: grid; 
-                grid-template-columns: repeat(5, 1fr); /* 5列 */
-                gap: 10px 5px;
-                background: transparent; padding: 0;
-            }
-            
-            /* 重新排列 9-1-9 */
-            /* 我們將其分為兩排顯示，以防過擠 */
-            /* 第一排：左側強 (9,7,5,3) + 中間 (1) */
-            /* 第二排：右側強 (3,5,7,9) */
-            
-            /* 但為了直覺，手機版我們採用「堆疊式列表」可能更好？不，9格橫排太擠。
-               採用「兩段式」設計：
-               上排：🅰 較重要 (9 7 5 3)
-               中排：同等 (1)
-               下排：🅱 較重要 (3 5 7 9)
-            */
-            .rating-container {
-                display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-            }
-            .rating-option {
-                width: 18%; /* 一排 5 個 */
-                background: white; border: 1px solid #eee; border-radius: 6px; padding: 8px 0;
-            }
-            .rating-option.opt-mid { width: 100%; margin: 5px 0; background: #fffbeb; border-color: #fce7b2; } /* 同等重要特別顯眼 */
-            
-            .rating-option input { width: 24px; height: 24px; } /* 手機上按鈕更大 */
-            .num-label { font-size: 1rem; }
-            
-            /* 增加文字輔助 */
-            .rating-group-label {
-                width: 100%; text-align: center; font-size: 0.8rem; color: #888; margin-top: 5px; font-weight: 500;
-            }
-            .group-left { color: var(--accent-gold); }
-            .group-right { color: var(--accent-green); }
-        }
-
-        /* 提交按鈕 */
         .btn-submit {
             background: var(--primary-ink); color: #fff; border: none; width: 100%;
-            padding: 16px; border-radius: 6px; font-size: 1.1rem; font-weight: 600;
+            padding: 18px; border-radius: 4px; font-size: 1.2rem; font-weight: 600;
             margin-top: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            cursor: pointer; transition: all 0.3s; letter-spacing: 1px; font-family: 'Noto Serif TC';
         }
         .btn-submit:active { transform: scale(0.98); background: #0e231e; }
-        
+        .btn-submit:disabled { background: #ccc; cursor: not-allowed; }
+
+        /* 手機 RWD */
+        @media (max-width: 600px) {
+            .header { padding: 40px 20px 70px; }
+            .card { padding: 25px 20px; }
+            .container { padding: 0 15px; } /* 手機版邊距 */
+            
+            .comparison-header {
+                flex-direction: column; gap: 10px; align-items: flex-start; margin-bottom: 20px;
+                background: #f5f5f3; padding: 15px; border-radius: 8px; border: 1px solid #ddd;
+            }
+            .side-label { width: 100%; text-align: left; font-size: 1.1rem; }
+            .side-left::before { content: 'A. '; color: var(--accent-bronze); font-family: 'Roboto'; }
+            .side-right::before { content: 'B. '; color: var(--accent-bronze); font-family: 'Roboto'; }
+            .vs-label { display: none; }
+            
+            /* 手機版隱藏上方的箭頭提示，改用下方文字 */
+            .rating-header { display: none; }
+
+            .rating-container {
+                border-radius: 8px; background: transparent; border: none; padding: 0;
+                display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+            }
+            .rating-option {
+                width: 18%; background: white; border: 1px solid #ccc; border-radius: 6px; padding: 10px 0;
+            }
+            .rating-option.opt-mid { width: 100%; order: 0; background: #fafafa; margin-bottom: 5px; }
+            
+            .rating-option:nth-child(1) { order: 1; border-top: 3px solid var(--accent-bronze); }
+            .rating-option:nth-child(2) { order: 2; border-top: 3px solid var(--accent-bronze); }
+            .rating-option:nth-child(3) { order: 3; border-top: 3px solid var(--accent-bronze); }
+            .rating-option:nth-child(4) { order: 4; border-top: 3px solid var(--accent-bronze); }
+            
+            .rating-option:nth-child(6) { order: 5; border-bottom: 3px solid var(--primary-ink); }
+            .rating-option:nth-child(7) { order: 6; border-bottom: 3px solid var(--primary-ink); }
+            .rating-option:nth-child(8) { order: 7; border-bottom: 3px solid var(--primary-ink); }
+            .rating-option:nth-child(9) { order: 8; border-bottom: 3px solid var(--primary-ink); }
+            
+            .rating-group-label { display: block !important; width: 100%; text-align: center; margin-bottom: 5px; font-size: 0.85rem; color: #888; order: -1; }
+        }
+
         #loading {
             display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(249, 248, 244, 0.98); z-index: 9999;
+            background: rgba(255,255,255,0.95); z-index: 9999;
             justify-content: center; align-items: center; flex-direction: column;
         }
         .footer { text-align: center; margin-top: 40px; color: #999; font-size: 0.8rem; padding-bottom: 20px;}
@@ -210,8 +250,8 @@
 <body>
 
     <div id="loading">
-        <div style="width: 40px; height: 40px; border: 4px solid #ddd; border-top: 4px solid var(--accent-gold); border-radius: 50%; animation: spin 1s infinite; margin-bottom: 15px;"></div>
-        <div style="color: var(--primary-ink); font-weight: bold; font-family: 'Noto Serif TC';">數據加密傳輸中...</div>
+        <div style="width: 40px; height: 40px; border: 4px solid #ddd; border-top: 4px solid var(--accent-bronze); border-radius: 50%; animation: spin 1s infinite; margin-bottom: 15px;"></div>
+        <div style="color: var(--primary-ink); font-weight: bold; font-family: 'Noto Serif TC';">資料加密傳輸中...</div>
     </div>
     <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
 
@@ -232,27 +272,31 @@
             <div class="card">
                 <div class="section-title">壹、研究背景與目的</div>
                 <div class="text-content">
-                    <p>感謝您撥冗填寫本問卷。隨著歐盟 CBAM 與全球淨零政策推行，IPC 產業面臨綠色轉型壓力。</p>
+                    <p><strong>敬啟者 您好：</strong></p>
+                    <p>感謝您撥冗填寫本問卷。本研究聚焦於 IPC 產品之<strong>「機構零組件」</strong>（如：金屬機殼、散熱模組、支架），不包含 PCB 與電子元件。</p>
                     <div class="highlight-box">
-                        <strong>📌 研究範圍說明：</strong><br>
-                        聚焦於 IPC 產品之<strong>「機構零組件」</strong>（如：金屬機殼、散熱模組、支架、塑膠面板），<span style="color:#c0392b;">不含</span> PCB 與電子元件。
+                        <strong>📌 填答說明：</strong>本研究運用 AHP 層級分析法，旨在協助企業在「高可靠度」與「成本」間做出最佳的綠色材料決策。
                     </div>
-                    <p>本研究運用 AHP 層級分析法，旨在建構一套適用於 IPC 機構件的綠色材料評估模型。</p>
                 </div>
             </div>
 
             <!-- 專家背景 -->
             <div class="card">
                 <div class="section-title">貳、專家背景資料</div>
-                <p style="margin-bottom: 15px; color: #666; font-size: 0.9rem;">請惠予提供您的背景資訊（絕對保密）：</p>
+                <p style="margin-bottom: 20px; color: var(--secondary-ink); font-size: 0.9rem;">資料僅供學術統計使用，絕對保密。</p>
                 
-                <div style="margin-bottom: 20px;">
+                <div class="form-group" style="margin-bottom: 25px;">
                     <label class="form-label">1. 服務單位</label>
                     <input type="text" name="company" class="form-input" placeholder="可填寫公司名稱或僅填「IPC製造業」" required>
                 </div>
 
-                <div style="margin-bottom: 20px;">
-                    <label class="form-label">2. 主要職能領域</label>
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label class="form-label">2. 您的職稱 (中文職稱)</label>
+                    <input type="text" name="job_title" class="form-input" placeholder="例如：機構工程師、採購經理、品保專員" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label class="form-label">3. 主要職能領域</label>
                     <div class="tile-grid">
                         <label class="tile-option"><input type="radio" name="domain" value="RD" required><span class="tile-content">機構研發 (R&D)</span></label>
                         <label class="tile-option"><input type="radio" name="domain" value="Procurement"><span class="tile-content">採購/供應鏈</span></label>
@@ -262,8 +306,8 @@
                     </div>
                 </div>
 
-                <div>
-                    <label class="form-label">3. IPC 產業年資</label>
+                <div class="form-group">
+                    <label class="form-label">4. IPC 產業年資</label>
                     <div class="tile-grid">
                         <label class="tile-option"><input type="radio" name="experience" value="5-10年" required><span class="tile-content">5-10 年</span></label>
                         <label class="tile-option"><input type="radio" name="experience" value="11-15年"><span class="tile-content">11-15 年</span></label>
@@ -273,10 +317,9 @@
                 </div>
             </div>
 
-            <!-- AHP 說明 -->
+            <!-- 評分尺度 -->
             <div class="card">
                 <div class="section-title">參、評分尺度說明</div>
-                <div class="text-content">請比較兩兩要素之相對重要性。若認為<strong>左側(A)</strong>較重要，請選左邊數值；<strong>右側(B)</strong>較重要則選右邊。</div>
                 <table class="scale-table">
                     <thead><tr><th>強度</th><th>定義</th><th>說明</th></tr></thead>
                     <tbody>
@@ -289,7 +332,7 @@
                 </table>
             </div>
 
-            <!-- AHP 核心生成腳本 (Mobile Optimized) -->
+            <!-- AHP 核心生成 -->
             <script>
                 function renderAHPSection(title, definitions, questions) {
                     let defHtml = '';
@@ -301,8 +344,6 @@
                         defHtml += `</div>`;
                     }
 
-                    // 這裡的 HTML 結構針對手機做了 RWD 標籤
-                    // 手機版會顯示 "構面 A 較重要" 的提示文字
                     let html = `
                     <div class="card">
                         <div class="section-title">${title}</div>
@@ -318,15 +359,14 @@
                                 <div class="side-label side-right">${q.right}</div>
                             </div>
                             
-                            <!-- 手機版提示標籤 (僅 CSS 控制顯示) -->
-                            <div class="rating-group-label" style="display:none;">
-                                <span class="group-left">◀ A 較重要</span>
-                                <span style="margin:0 10px; color:#ddd;">|</span>
-                                <span class="group-right">B 較重要 ▶</span>
+                            <!-- 電腦版箭頭提示 -->
+                            <div class="rating-header">
+                                <span class="header-left">◀ 構面 A 較重要</span>
+                                <span class="header-right">構面 B 較重要 ▶</span>
                             </div>
 
                             <div class="rating-container">
-                                <!-- 左側 (A) -->
+                                <!-- 左側 A (9-3) -->
                                 <label class="rating-option"><span class="num-label">9</span><input type="radio" name="${q.id}" value="9" required></label>
                                 <label class="rating-option"><span class="num-label">7</span><input type="radio" name="${q.id}" value="7"></label>
                                 <label class="rating-option"><span class="num-label">5</span><input type="radio" name="${q.id}" value="5"></label>
@@ -335,18 +375,18 @@
                                 <!-- 中間 -->
                                 <label class="rating-option opt-mid"><span class="num-label">1</span><input type="radio" name="${q.id}" value="1"></label>
                                 
-                                <!-- 右側 (B) -->
+                                <!-- 右側 B (3-9) -->
                                 <label class="rating-option"><span class="num-label">3</span><input type="radio" name="${q.id}" value="0.333"></label>
                                 <label class="rating-option"><span class="num-label">5</span><input type="radio" name="${q.id}" value="0.2"></label>
                                 <label class="rating-option"><span class="num-label">7</span><input type="radio" name="${q.id}" value="0.142"></label>
                                 <label class="rating-option"><span class="num-label">9</span><input type="radio" name="${q.id}" value="0.111"></label>
                             </div>
                             
-                            <!-- 手機版底部文字 (僅 CSS 調整) -->
+                            <!-- 手機版文字 (僅 CSS 控制顯示) -->
                             <div class="rating-group-label mobile-only" style="display:none;">
                                 <div style="display:flex; justify-content:space-between; width:100%;">
-                                    <span class="group-left">⬆ 構面 A</span>
-                                    <span class="group-right">構面 B ⬇</span>
+                                    <span style="color:var(--accent-bronze);">⬆ A 重要</span>
+                                    <span style="color:var(--primary-ink);">B 重要 ⬇</span>
                                 </div>
                             </div>
                         </div>`;
@@ -357,33 +397,9 @@
                 }
             </script>
 
-            <style>
-                @media (max-width: 600px) {
-                    /* 手機版強制顯示輔助文字 */
-                    .rating-group-label { display: block !important; margin-bottom: 5px; }
-                    /* 手機版調整中間選項樣式，作為分隔 */
-                    .opt-mid { order: 0; width: 100% !important; margin: 10px 0 !important; border-color: #ddd !important; background: #fdfdfd !important; }
-                    .opt-mid .num-label { font-size: 0.9rem; color: #666; font-weight: normal; }
-                    .opt-mid::after { content: ' (同等重要)'; font-size: 0.8rem; color: #999; }
-                    
-                    /* 利用 order 屬性重新排列 Grid 順序 */
-                    /* A區 (左) */
-                    .rating-option:nth-child(1) { order: -5; border-left: 3px solid var(--accent-gold); } /* 9 */
-                    .rating-option:nth-child(2) { order: -4; border-left: 3px solid var(--accent-gold); } /* 7 */
-                    .rating-option:nth-child(3) { order: -3; border-left: 3px solid var(--accent-gold); } /* 5 */
-                    .rating-option:nth-child(4) { order: -2; border-left: 3px solid var(--accent-gold); } /* 3 */
-                    
-                    /* B區 (右) */
-                    .rating-option:nth-child(6) { order: 1; border-right: 3px solid var(--accent-green); } /* 3 */
-                    .rating-option:nth-child(7) { order: 2; border-right: 3px solid var(--accent-green); } /* 5 */
-                    .rating-option:nth-child(8) { order: 3; border-right: 3px solid var(--accent-green); } /* 7 */
-                    .rating-option:nth-child(9) { order: 4; border-right: 3px solid var(--accent-green); } /* 9 */
-                }
-            </style>
-
             <script>
                 // 1. 四大構面
-                renderAHPSection("第一層：四大構面相對重要性", 
+                renderAHPSection("第一層：四大構面評估", 
                     [
                         {code:"", title:"經濟成本", desc:"材料單價、模具費用與潛在碳稅成本。"},
                         {code:"", title:"環境效益", desc:"碳減量潛力、循環經濟指標與綠色形象。"},
@@ -462,6 +478,7 @@
     </div>
 
     <script>
+        // 您的最新 Google Script URL (v11.0 updated)
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzr1usXXyX027WVrm1PyvvPp1cuvQ17YTc680SEdpw-EC3TqDU66q-G-zyIv-NKeU3wkg/exec';
 
         document.getElementById('ahpForm').addEventListener('submit', function(e) {
@@ -491,11 +508,11 @@
             .then(() => {
                 loading.style.display = 'none';
                 document.body.innerHTML = `
-                    <div style="height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:var(--bg-color); text-align:center; padding:20px;">
-                        <div style="font-size:3rem; margin-bottom:20px;">🎉</div>
-                        <h2 style="font-family:'Noto Serif TC'; color:var(--primary-ink); margin-bottom:15px;">提交成功</h2>
-                        <p style="color:var(--secondary-ink);">感謝您的專業意見，這對本研究至關重要。</p>
-                        <button onclick="window.location.reload()" style="margin-top:40px; border:none; border-bottom:1px solid var(--primary-ink); background:transparent; cursor:pointer; color:var(--primary-ink);">返回首頁</button>
+                    <div style="height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:var(--bg-body); text-align:center; padding:20px;">
+                        <div style="font-size:3.5rem; margin-bottom:20px;">🎉</div>
+                        <h2 style="font-family:'Noto Serif TC'; color:var(--primary-ink); margin-bottom:15px; font-size:1.5rem;">提交成功</h2>
+                        <p style="color:var(--secondary-ink);">感謝您的專業意見，您的數據已安全存入資料庫。</p>
+                        <button onclick="window.location.reload()" style="margin-top:40px; padding:10px 20px; border:1px solid var(--primary-ink); border-radius:30px; background:transparent; cursor:pointer; color:var(--primary-ink); font-weight:600;">返回首頁</button>
                     </div>
                 `;
             })
