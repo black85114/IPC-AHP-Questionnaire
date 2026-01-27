@@ -2,277 +2,486 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IPC綠色材料選擇 AHP專家問卷</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IPC 機構件綠色材料選擇決策 | 專家問卷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        /* 保留您原本的樣式，並針對線上填答進行優化 */
-        @media print {
-            body { margin: 0; padding: 15mm; }
-            .page-break { page-break-after: always; }
-            .no-print { display: none !important; }
-            .submit-section { display: none; }
+        :root {
+            /* --- 雜誌風格配色 (Magazine Palette) --- */
+            --bg-color: #f9f8f4;
+            --card-bg: #ffffff;
+            --primary-ink: #1a3c34;
+            --secondary-ink: #4a5d57;
+            --accent-gold: #c5a065;
+            --accent-green: #508d69;
+            --border-color: #e6e4dc;
+            --shadow-soft: 0 4px 20px rgba(26, 60, 52, 0.05);
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         
         body {
-            font-family: "Microsoft JhengHei", "PingFang TC", Arial, sans-serif;
-            max-width: 210mm;
-            margin: 0 auto;
-            padding: 20px;
-            line-height: 1.8;
-            color: #333;
-            background: #f5f5f5;
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-ink);
+            line-height: 1.7;
         }
-        
-        .container {
-            background: white;
-            padding: 40px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: relative;
-        }
-        
-        .header {
-            text-align: center;
-            border-bottom: 3px solid #2563eb;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-        
-        h1 { font-size: 24px; color: #1e40af; margin: 10px 0; line-height: 1.4; }
-        h2 { font-size: 20px; color: #1e40af; background: #eff6ff; padding: 12px 15px; border-left: 5px solid #2563eb; margin-top: 35px; margin-bottom: 20px; }
-        h3 { font-size: 16px; color: #374151; margin-top: 25px; margin-bottom: 15px; font-weight: 600; }
-        
-        .info-box { background: #f0f9ff; border: 2px solid #bfdbfe; border-radius: 8px; padding: 20px; margin: 20px 0; }
-        .warning-box { background: #fef3c7; border-left: 5px solid #f59e0b; padding: 15px; margin: 20px 0; }
-        .definition-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 15px; margin: 15px 0; font-size: 14px; }
-        .criteria-item { margin: 10px 0; padding: 8px; background: white; border-left: 3px solid #6b7280; }
-        .criteria-code { font-weight: bold; color: #2563eb; font-size: 15px; }
-        
-        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
-        table th { background: #1e40af; color: white; padding: 12px 8px; text-align: left; font-weight: 600; }
-        table td { border: 1px solid #d1d5db; padding: 10px 8px; }
-        
-        .comparison-table { font-size: 12px; margin: 15px 0; }
-        .comparison-table th { background: #f3f4f6; color: #374151; padding: 8px 4px; border: 1px solid #d1d5db; font-size: 11px; text-align: center; }
-        .comparison-table td { text-align: center; padding: 12px 4px; }
-        
-        /* 修改：將原本的 span 改為 input radio 樣式 */
-        input[type="radio"] {
-            width: 20px;
-            height: 20px;
-            cursor: pointer;
-            vertical-align: middle;
-            accent-color: #2563eb; /* 藍色勾選 */
-        }
-        
-        .question-block { margin: 25px 0; padding: 20px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-        .question-title { font-weight: 600; color: #1f2937; margin-bottom: 15px; font-size: 15px; }
-        .input-field { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px; margin-top: 8px; font-size: 14px; }
-        
-        .checkbox-item { margin: 10px 0; display: flex; align-items: center; }
-        .checkbox-item input[type="radio"], .checkbox-item input[type="checkbox"] { margin-right: 10px; }
-        
-        .dimension-highlight { background: #dbeafe; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
-        .left-important { background: #dbeafe; }
-        .right-important { background: #dcfce7; }
-        
-        .submit-btn {
-            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
-            color: white;
-            border: none;
-            padding: 15px 50px;
-            border-radius: 50px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
-            transition: all 0.3s;
-            display: block;
-            margin: 40px auto;
-            width: 100%;
-            max-width: 300px;
-        }
-        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); }
-        .submit-btn:disabled { background: #9ca3af; cursor: not-allowed; }
 
-        /* Loading Overlay */
-        #loading { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
-        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #2563eb; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 15px; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        h1, h2, h3, .serif { font-family: 'Noto Serif TC', serif; }
+
+        /* --- 頁首 --- */
+        .header {
+            background-color: var(--primary-ink);
+            background-image: linear-gradient(180deg, rgba(26,60,52,0.95), var(--primary-ink));
+            color: #f1f1f1;
+            padding: 50px 20px 80px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-gold);
+        }
+        .header h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4; }
+        .header h2 { font-size: 1rem; font-weight: 400; color: #a3b8b3; margin-bottom: 25px; font-family: 'Noto Sans TC'; }
+
+        .header-meta {
+            display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+            background: rgba(255,255,255,0.1); padding: 10px 15px; border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.2); font-size: 0.85rem; color: #e2e8f0;
+        }
+        .meta-item::before { content: '•'; margin-right: 8px; color: var(--accent-gold); }
+        .meta-item:first-child::before { display: none; }
+
+        .container { max-width: 900px; margin: -50px auto 40px; padding: 0 15px; position: relative; z-index: 2; }
+        
+        .card {
+            background: var(--card-bg); border-radius: 8px; padding: 30px; margin-bottom: 25px;
+            box-shadow: var(--shadow-soft); border: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-family: 'Noto Serif TC', serif; font-size: 1.25rem; color: var(--primary-ink); font-weight: 700;
+            margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border-color); position: relative;
+        }
+        .section-title::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 50px; height: 2px; background: var(--accent-gold); }
+
+        .text-content { font-size: 0.95rem; color: var(--secondary-ink); text-align: justify; margin-bottom: 15px; }
+        .highlight-box { background: #f4fcf7; border-left: 4px solid var(--accent-green); padding: 12px; margin: 15px 0; color: #2d4a3e; font-size: 0.9rem; }
+
+        /* --- 專家背景 (Tile) --- */
+        .form-label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--primary-ink); font-size: 1rem; }
+        .form-input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+        .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } /* 手機每行更多個 */
+        .tile-option { position: relative; cursor: pointer; }
+        .tile-option input { position: absolute; opacity: 0; width: 0; height: 0; }
+        .tile-content {
+            display: flex; align-items: center; justify-content: center; padding: 12px 5px;
+            border: 1px solid #d1d5db; border-radius: 6px; text-align: center; color: var(--secondary-ink);
+            transition: all 0.2s; background: white; font-weight: 500; font-size: 0.9rem; min-height: 50px;
+        }
+        .tile-option input:checked + .tile-content {
+            background-color: var(--primary-ink); color: white; border-color: var(--primary-ink);
+            box-shadow: 0 4px 10px rgba(26,60,52,0.2);
+        }
+
+        /* --- AHP 尺度表 --- */
+        .scale-table { width: 100%; border-collapse: collapse; margin-top: 10px; text-align: center; font-size: 0.85rem; }
+        .scale-table th { background: var(--primary-ink); color: #e5e7eb; padding: 8px; font-weight: 500; }
+        .scale-table td { border: 1px solid var(--border-color); padding: 6px; color: var(--secondary-ink); }
+        .scale-val { font-weight: 900; color: var(--primary-ink); }
+
+        /* --- AHP 評估區 (RWD 核心重構) --- */
+        .ahp-block-header {
+            background: #f7f6f2; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid var(--border-color);
+        }
+        .def-item { margin-bottom: 8px; font-size: 0.85rem; line-height: 1.4; }
+        .def-code { font-weight: 800; color: var(--accent-gold); margin-right: 5px; }
+        .def-title { font-weight: 700; color: var(--primary-ink); margin-right: 5px; }
+
+        /* 題目容器 */
+        .ahp-question-card {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+        .ahp-question-card:last-child { border-bottom: none; }
+
+        /* 標題區 (左右/上下) */
+        .comparison-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
+        }
+        .side-label {
+            font-weight: 700; color: var(--primary-ink); font-size: 1rem; width: 45%;
+        }
+        .side-left { text-align: right; }
+        .side-right { text-align: left; }
+        .vs-label { font-size: 0.8rem; color: #999; font-weight: normal; }
+
+        /* 評分選項區 (Flexbox) */
+        .rating-container {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f8fafc; border-radius: 8px; padding: 10px 5px;
+        }
+
+        .rating-option {
+            display: flex; flex-direction: column; align-items: center; cursor: pointer;
+            width: 11%; position: relative;
+        }
+        /* 隱形觸控擴大 */
+        .rating-option::after { content: ''; position: absolute; top: -10px; bottom: -10px; left: 0; right: 0; }
+
+        .num-label {
+            font-size: 0.85rem; margin-bottom: 4px; font-weight: 700; color: #333; font-family: 'Roboto';
+        }
+        .rating-option input {
+            appearance: none; width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; background: white;
+        }
+        .rating-option input:checked {
+            border-color: var(--primary-ink); background: var(--primary-ink); transform: scale(1.1);
+        }
+
+        /* --- 📱 手機版 RWD 優化 (Magic Happens Here) --- */
+        @media (max-width: 600px) {
+            .header { padding: 40px 15px 60px; }
+            .card { padding: 20px 15px; }
+            
+            /* 轉為垂直堆疊佈局 */
+            .comparison-header {
+                flex-direction: column; gap: 8px; align-items: flex-start; margin-bottom: 20px;
+                background: #f1f5f9; padding: 15px; border-radius: 8px;
+            }
+            .side-label { width: 100%; text-align: left; font-size: 1.05rem; }
+            .side-left::before { content: '🅰 '; color: var(--accent-gold); }
+            .side-right::before { content: '🅱 '; color: var(--accent-green); }
+            
+            .vs-label { display: none; } /* 手機版不需要 VS 字樣 */
+
+            /* 評分區改為網格佈局 */
+            .rating-container {
+                display: grid; 
+                grid-template-columns: repeat(5, 1fr); /* 5列 */
+                gap: 10px 5px;
+                background: transparent; padding: 0;
+            }
+            
+            /* 重新排列 9-1-9 */
+            /* 我們將其分為兩排顯示，以防過擠 */
+            /* 第一排：左側強 (9,7,5,3) + 中間 (1) */
+            /* 第二排：右側強 (3,5,7,9) */
+            
+            /* 但為了直覺，手機版我們採用「堆疊式列表」可能更好？不，9格橫排太擠。
+               採用「兩段式」設計：
+               上排：🅰 較重要 (9 7 5 3)
+               中排：同等 (1)
+               下排：🅱 較重要 (3 5 7 9)
+            */
+            .rating-container {
+                display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+            }
+            .rating-option {
+                width: 18%; /* 一排 5 個 */
+                background: white; border: 1px solid #eee; border-radius: 6px; padding: 8px 0;
+            }
+            .rating-option.opt-mid { width: 100%; margin: 5px 0; background: #fffbeb; border-color: #fce7b2; } /* 同等重要特別顯眼 */
+            
+            .rating-option input { width: 24px; height: 24px; } /* 手機上按鈕更大 */
+            .num-label { font-size: 1rem; }
+            
+            /* 增加文字輔助 */
+            .rating-group-label {
+                width: 100%; text-align: center; font-size: 0.8rem; color: #888; margin-top: 5px; font-weight: 500;
+            }
+            .group-left { color: var(--accent-gold); }
+            .group-right { color: var(--accent-green); }
+        }
+
+        /* 提交按鈕 */
+        .btn-submit {
+            background: var(--primary-ink); color: #fff; border: none; width: 100%;
+            padding: 16px; border-radius: 6px; font-size: 1.1rem; font-weight: 600;
+            margin-top: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .btn-submit:active { transform: scale(0.98); background: #0e231e; }
+        
+        #loading {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(249, 248, 244, 0.98); z-index: 9999;
+            justify-content: center; align-items: center; flex-direction: column;
+        }
+        .footer { text-align: center; margin-top: 40px; color: #999; font-size: 0.8rem; padding-bottom: 20px;}
     </style>
 </head>
 <body>
 
     <div id="loading">
-        <div class="spinner"></div>
-        <div style="color: #2563eb; font-weight: bold;">正在提交問卷，請稍候...</div>
+        <div style="width: 40px; height: 40px; border: 4px solid #ddd; border-top: 4px solid var(--accent-gold); border-radius: 50%; animation: spin 1s infinite; margin-bottom: 15px;"></div>
+        <div style="color: var(--primary-ink); font-weight: bold; font-family: 'Noto Serif TC';">數據加密傳輸中...</div>
+    </div>
+    <style>@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }</style>
+
+    <div class="header">
+        <h1>IPC 機構綠色材料選擇決策之專家問卷</h1>
+        <h2>Green Material Selection for IPC Mechanical Parts</h2>
+        <div class="header-meta">
+            <div class="meta-item">萬能科技大學 精密機械與工業工程系</div>
+            <div class="meta-item">指導教授：徐妮瑩 博士</div>
+            <div class="meta-item">研究生：鐘彥寬</div>
+        </div>
     </div>
 
     <div class="container">
-        <div class="header">
-            <h1>工業電腦(IPC)產業導入綠色材料之<br>多準則決策評估研究</h1>
-            <h2 style="background: none; border: none; padding: 0; margin-top: 15px;">專家問卷調查</h2>
-            <p style="margin-top: 20px; color: #6b7280; font-size: 15px;">
-                指導教授：徐妮瑩 博士 | 研究生：鐘彥寬<br>
-                萬能科技大學 精密機械與工業工程系
-            </p>
-        </div>
-
         <form id="ahpForm">
-            <h2>第一部分：基本資料</h2>
-            
-            <div class="question-block">
-                <div class="question-title">1. 您的職稱/職位：</div>
-                <input type="text" name="job_title" class="input-field" placeholder="例如：研發主管、採購經理" required>
-            </div>
 
-            <div class="question-block">
-                <div class="question-title">2. 相關工作年資：</div>
-                <div class="checkbox-item"><label><input type="radio" name="experience" value="5-10年" required> 5-10 年</label></div>
-                <div class="checkbox-item"><label><input type="radio" name="experience" value="10-15年"> 10-15 年</label></div>
-                <div class="checkbox-item"><label><input type="radio" name="experience" value="15年以上"> 15 年以上</label></div>
-            </div>
-
-            <div class="question-block">
-                <div class="question-title">3. 主要職能領域 (單選主要職責)：</div>
-                <div class="checkbox-item"><label><input type="radio" name="domain" value="產品設計" required> 產品設計 / 機構工程</label></div>
-                <div class="checkbox-item"><label><input type="radio" name="domain" value="採購管理"> 材料選用 / 供應商管理</label></div>
-                <div class="checkbox-item"><label><input type="radio" name="domain" value="品質保證"> 品質保證 / 可靠度驗證</label></div>
-                <div class="checkbox-item"><label><input type="radio" name="domain" value="ESG永續"> 永續發展 / ESG 管理</label></div>
-                <div class="checkbox-item"><label><input type="radio" name="domain" value="專案管理"> 專案管理 / 業務</label></div>
-                <div class="checkbox-item"><label><input type="radio" name="domain" value="其他"> 其他</label></div>
-            </div>
-
-            <h2>第二部分：四大構面相對重要性比較</h2>
-            
-            <div class="warning-box">
-                <strong>💡 填答提示：</strong> 若認為左邊極端重要請選左側「9」，右邊極端重要選右側「9」，兩者同等重要請選中間「1」。
-            </div>
-
-            <script>
-                // 自動生成題目的函式，保持程式碼整潔
-                function renderQuestion(id, title, left, right) {
-                    document.write(`
-                    <div class="question-block">
-                        <div class="question-title">${id}. 比較「${left}」與「${right}」的相對重要性</div>
-                        <table class="comparison-table">
-                            <thead>
-                                <tr>
-                                    <th colspan="4" class="left-important">← ${left}較重要</th>
-                                    <th>同等</th>
-                                    <th colspan="4" class="right-important">${right}較重要 →</th>
-                                </tr>
-                                <tr style="font-size: 10px;">
-                                    <th>9</th><th>7</th><th>5</th><th>3</th><th>1</th><th>3</th><th>5</th><th>7</th><th>9</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><input type="radio" name="${id}" value="9" required></td>
-                                    <td><input type="radio" name="${id}" value="7"></td>
-                                    <td><input type="radio" name="${id}" value="5"></td>
-                                    <td><input type="radio" name="${id}" value="3"></td>
-                                    <td><input type="radio" name="${id}" value="1"></td>
-                                    <td><input type="radio" name="${id}" value="0.333"></td>
-                                    <td><input type="radio" name="${id}" value="0.2"></td>
-                                    <td><input type="radio" name="${id}" value="0.142"></td>
-                                    <td><input type="radio" name="${id}" value="0.111"></td>
-                                </tr>
-                            </tbody>
-                        </table>
+            <!-- 背景 -->
+            <div class="card">
+                <div class="section-title">壹、研究背景與目的</div>
+                <div class="text-content">
+                    <p>感謝您撥冗填寫本問卷。隨著歐盟 CBAM 與全球淨零政策推行，IPC 產業面臨綠色轉型壓力。</p>
+                    <div class="highlight-box">
+                        <strong>📌 研究範圍說明：</strong><br>
+                        聚焦於 IPC 產品之<strong>「機構零組件」</strong>（如：金屬機殼、散熱模組、支架、塑膠面板），<span style="color:#c0392b;">不含</span> PCB 與電子元件。
                     </div>
-                    `);
-                }
+                    <p>本研究運用 AHP 層級分析法，旨在建構一套適用於 IPC 機構件的綠色材料評估模型。</p>
+                </div>
+            </div>
+
+            <!-- 專家背景 -->
+            <div class="card">
+                <div class="section-title">貳、專家背景資料</div>
+                <p style="margin-bottom: 15px; color: #666; font-size: 0.9rem;">請惠予提供您的背景資訊（絕對保密）：</p>
                 
-                renderQuestion('Q1', '', '經濟成本', '環境效益');
-                renderQuestion('Q2', '', '經濟成本', '技術可行性');
-                renderQuestion('Q3', '', '經濟成本', '供應鏈風險');
-                renderQuestion('Q4', '', '環境效益', '技術可行性');
-                renderQuestion('Q5', '', '環境效益', '供應鏈風險');
-                renderQuestion('Q6', '', '技術可行性', '供應鏈風險');
-            </script>
+                <div style="margin-bottom: 20px;">
+                    <label class="form-label">1. 服務單位</label>
+                    <input type="text" name="company" class="form-input" placeholder="可填寫公司名稱或僅填「IPC製造業」" required>
+                </div>
 
-            <div class="page-break"></div>
+                <div style="margin-bottom: 20px;">
+                    <label class="form-label">2. 主要職能領域</label>
+                    <div class="tile-grid">
+                        <label class="tile-option"><input type="radio" name="domain" value="RD" required><span class="tile-content">機構研發 (R&D)</span></label>
+                        <label class="tile-option"><input type="radio" name="domain" value="Procurement"><span class="tile-content">採購/供應鏈</span></label>
+                        <label class="tile-option"><input type="radio" name="domain" value="QA"><span class="tile-content">品保 (QA/QC)</span></label>
+                        <label class="tile-option"><input type="radio" name="domain" value="ESG"><span class="tile-content">永續/ESG</span></label>
+                        <label class="tile-option"><input type="radio" name="domain" value="PM"><span class="tile-content">專案管理 (PM)</span></label>
+                    </div>
+                </div>
 
-            <h2>第三部分：【經濟成本】構面下準則比較</h2>
-            <div class="definition-box">
-                <div class="criteria-item"><span class="criteria-code">C1 材料採購總成本：</span>出廠價或到岸價格(CIF)。</div>
-                <div class="criteria-item"><span class="criteria-code">C2 模具與驗證成本：</span>開模、NRE、試產費用。</div>
-                <div class="criteria-item"><span class="criteria-code">C3 碳稅與合規成本：</span>CBAM、碳費等潛在成本。</div>
+                <div>
+                    <label class="form-label">3. IPC 產業年資</label>
+                    <div class="tile-grid">
+                        <label class="tile-option"><input type="radio" name="experience" value="5-10年" required><span class="tile-content">5-10 年</span></label>
+                        <label class="tile-option"><input type="radio" name="experience" value="11-15年"><span class="tile-content">11-15 年</span></label>
+                        <label class="tile-option"><input type="radio" name="experience" value="16-20年"><span class="tile-content">16-20 年</span></label>
+                        <label class="tile-option"><input type="radio" name="experience" value="21年以上"><span class="tile-content">21 年以上</span></label>
+                    </div>
+                </div>
             </div>
-            <script>
-                renderQuestion('Q7', '', 'C1 採購總成本', 'C2 模具與驗證');
-                renderQuestion('Q8', '', 'C1 採購總成本', 'C3 碳稅與合規');
-                renderQuestion('Q9', '', 'C2 模具與驗證', 'C3 碳稅與合規');
-            </script>
 
-            <h2>第四部分：【環境效益】構面下準則比較</h2>
-            <div class="definition-box">
-                <div class="criteria-item"><span class="criteria-code">C4 碳減量效益：</span>相對原生料減少的CO2e百分比。</div>
-                <div class="criteria-item"><span class="criteria-code">C5 循環經濟指標：</span>PCR含量比例及可回收性。</div>
-                <div class="criteria-item"><span class="criteria-code">C6 客戶綠色採購：</span>滿足國際大廠綠色供應鏈要求。</div>
+            <!-- AHP 說明 -->
+            <div class="card">
+                <div class="section-title">參、評分尺度說明</div>
+                <div class="text-content">請比較兩兩要素之相對重要性。若認為<strong>左側(A)</strong>較重要，請選左邊數值；<strong>右側(B)</strong>較重要則選右邊。</div>
+                <table class="scale-table">
+                    <thead><tr><th>強度</th><th>定義</th><th>說明</th></tr></thead>
+                    <tbody>
+                        <tr><td class="scale-val">1</td><td>同等</td><td>兩者貢獻相同</td></tr>
+                        <tr><td class="scale-val">3</td><td>稍強</td><td>稍微優於另一要素</td></tr>
+                        <tr><td class="scale-val">5</td><td>強烈</td><td>明顯優於另一要素</td></tr>
+                        <tr><td class="scale-val">7</td><td>極強</td><td>強烈優於另一要素</td></tr>
+                        <tr><td class="scale-val">9</td><td>絕對</td><td>絕對重要</td></tr>
+                    </tbody>
+                </table>
             </div>
+
+            <!-- AHP 核心生成腳本 (Mobile Optimized) -->
             <script>
-                renderQuestion('Q10', '', 'C4 碳減量效益', 'C5 循環經濟指標');
-                renderQuestion('Q11', '', 'C4 碳減量效益', 'C6 客戶綠色採購');
-                renderQuestion('Q12', '', 'C5 循環經濟指標', 'C6 客戶綠色採購');
+                function renderAHPSection(title, definitions, questions) {
+                    let defHtml = '';
+                    if (definitions && definitions.length > 0) {
+                        defHtml = `<div class="ahp-block-header">`;
+                        definitions.forEach(def => {
+                            defHtml += `<div class="def-item"><span class="def-code">${def.code}</span><span class="def-title">${def.title}</span><span style="color:#666;">${def.desc}</span></div>`;
+                        });
+                        defHtml += `</div>`;
+                    }
+
+                    // 這裡的 HTML 結構針對手機做了 RWD 標籤
+                    // 手機版會顯示 "構面 A 較重要" 的提示文字
+                    let html = `
+                    <div class="card">
+                        <div class="section-title">${title}</div>
+                        ${defHtml}
+                        <div class="ahp-questions-container">`;
+                    
+                    questions.forEach(q => {
+                        html += `
+                        <div class="ahp-question-card">
+                            <div class="comparison-header">
+                                <div class="side-label side-left">${q.left}</div>
+                                <div class="vs-label">VS</div>
+                                <div class="side-label side-right">${q.right}</div>
+                            </div>
+                            
+                            <!-- 手機版提示標籤 (僅 CSS 控制顯示) -->
+                            <div class="rating-group-label" style="display:none;">
+                                <span class="group-left">◀ A 較重要</span>
+                                <span style="margin:0 10px; color:#ddd;">|</span>
+                                <span class="group-right">B 較重要 ▶</span>
+                            </div>
+
+                            <div class="rating-container">
+                                <!-- 左側 (A) -->
+                                <label class="rating-option"><span class="num-label">9</span><input type="radio" name="${q.id}" value="9" required></label>
+                                <label class="rating-option"><span class="num-label">7</span><input type="radio" name="${q.id}" value="7"></label>
+                                <label class="rating-option"><span class="num-label">5</span><input type="radio" name="${q.id}" value="5"></label>
+                                <label class="rating-option"><span class="num-label">3</span><input type="radio" name="${q.id}" value="3"></label>
+                                
+                                <!-- 中間 -->
+                                <label class="rating-option opt-mid"><span class="num-label">1</span><input type="radio" name="${q.id}" value="1"></label>
+                                
+                                <!-- 右側 (B) -->
+                                <label class="rating-option"><span class="num-label">3</span><input type="radio" name="${q.id}" value="0.333"></label>
+                                <label class="rating-option"><span class="num-label">5</span><input type="radio" name="${q.id}" value="0.2"></label>
+                                <label class="rating-option"><span class="num-label">7</span><input type="radio" name="${q.id}" value="0.142"></label>
+                                <label class="rating-option"><span class="num-label">9</span><input type="radio" name="${q.id}" value="0.111"></label>
+                            </div>
+                            
+                            <!-- 手機版底部文字 (僅 CSS 調整) -->
+                            <div class="rating-group-label mobile-only" style="display:none;">
+                                <div style="display:flex; justify-content:space-between; width:100%;">
+                                    <span class="group-left">⬆ 構面 A</span>
+                                    <span class="group-right">構面 B ⬇</span>
+                                </div>
+                            </div>
+                        </div>`;
+                    });
+
+                    html += `</div></div>`;
+                    document.write(html);
+                }
             </script>
 
-            <h2>第五部分：【技術可行性】構面下準則比較</h2>
-            <div class="definition-box">
-                <div class="criteria-item"><span class="criteria-code">C7 機械性質穩定度：</span>強度、硬度等物理性能。</div>
-                <div class="criteria-item"><span class="criteria-code">C8 耐候與耐老化性：</span>抗UV、耐熱、抗脆化能力。</div>
-                <div class="criteria-item"><span class="criteria-code">C9 加工製程相容性：</span>流動性、收縮率與模具相容性。</div>
+            <style>
+                @media (max-width: 600px) {
+                    /* 手機版強制顯示輔助文字 */
+                    .rating-group-label { display: block !important; margin-bottom: 5px; }
+                    /* 手機版調整中間選項樣式，作為分隔 */
+                    .opt-mid { order: 0; width: 100% !important; margin: 10px 0 !important; border-color: #ddd !important; background: #fdfdfd !important; }
+                    .opt-mid .num-label { font-size: 0.9rem; color: #666; font-weight: normal; }
+                    .opt-mid::after { content: ' (同等重要)'; font-size: 0.8rem; color: #999; }
+                    
+                    /* 利用 order 屬性重新排列 Grid 順序 */
+                    /* A區 (左) */
+                    .rating-option:nth-child(1) { order: -5; border-left: 3px solid var(--accent-gold); } /* 9 */
+                    .rating-option:nth-child(2) { order: -4; border-left: 3px solid var(--accent-gold); } /* 7 */
+                    .rating-option:nth-child(3) { order: -3; border-left: 3px solid var(--accent-gold); } /* 5 */
+                    .rating-option:nth-child(4) { order: -2; border-left: 3px solid var(--accent-gold); } /* 3 */
+                    
+                    /* B區 (右) */
+                    .rating-option:nth-child(6) { order: 1; border-right: 3px solid var(--accent-green); } /* 3 */
+                    .rating-option:nth-child(7) { order: 2; border-right: 3px solid var(--accent-green); } /* 5 */
+                    .rating-option:nth-child(8) { order: 3; border-right: 3px solid var(--accent-green); } /* 7 */
+                    .rating-option:nth-child(9) { order: 4; border-right: 3px solid var(--accent-green); } /* 9 */
+                }
+            </style>
+
+            <script>
+                // 1. 四大構面
+                renderAHPSection("第一層：四大構面相對重要性", 
+                    [
+                        {code:"", title:"經濟成本", desc:"材料單價、模具費用與潛在碳稅成本。"},
+                        {code:"", title:"環境效益", desc:"碳減量潛力、循環經濟指標與綠色形象。"},
+                        {code:"", title:"技術可行性", desc:"機械強度、耐候性與製程相容性。"},
+                        {code:"", title:"供應鏈風險", desc:"供貨韌性、品質一致性與認證完整性。"}
+                    ],
+                    [
+                        {id: "Q1", left: "經濟成本", right: "環境效益"},
+                        {id: "Q2", left: "經濟成本", right: "技術可行性"},
+                        {id: "Q3", left: "經濟成本", right: "供應鏈風險"},
+                        {id: "Q4", left: "環境效益", right: "技術可行性"},
+                        {id: "Q5", left: "環境效益", right: "供應鏈風險"},
+                        {id: "Q6", left: "技術可行性", right: "供應鏈風險"}
+                    ]
+                );
+
+                // 2. 經濟成本子準則
+                renderAHPSection("第二層：【經濟成本】子準則", 
+                    [
+                        {code:"C1", title:"材料採購總成本", desc:"材料出廠價或 CIF，排除政策性稅收。"},
+                        {code:"C2", title:"模具與驗證成本", desc:"開模、NRE 及信賴度驗證費用。"},
+                        {code:"C3", title:"潛在碳稅與合規", desc:"因應 CBAM 或客戶減碳規範之潛在支出。"}
+                    ],
+                    [
+                        {id: "Q7", left: "材料採購總成本 (C1)", right: "模具與驗證成本 (C2)"},
+                        {id: "Q8", left: "材料採購總成本 (C1)", right: "潛在碳稅與合規 (C3)"},
+                        {id: "Q9", left: "模具與驗證成本 (C2)", right: "潛在碳稅與合規 (C3)"}
+                    ]
+                );
+
+                renderAHPSection("第二層：【環境效益】子準則", 
+                    [
+                        {code:"C4", title:"碳減量效益", desc:"相對原生料減少的 CO2e 百分比 (LCA)。"},
+                        {code:"C5", title:"循環經濟指標", desc:"PCR 含量比例及材料可回收性。"},
+                        {code:"C6", title:"客戶綠色採購", desc:"滿足國際大廠 ESG 評鑑之貢獻度。"}
+                    ],
+                    [
+                        {id: "Q10", left: "碳減量效益 (C4)", right: "循環經濟指標 (C5)"},
+                        {id: "Q11", left: "碳減量效益 (C4)", right: "客戶綠色採購 (C6)"},
+                        {id: "Q12", left: "循環經濟指標 (C5)", right: "客戶綠色採購 (C6)"}
+                    ]
+                );
+
+                renderAHPSection("第二層：【技術可行性】子準則", 
+                    [
+                        {code:"C7", title:"機械性質穩定度", desc:"強度、硬度等物性是否滿足 IPC 標準。"},
+                        {code:"C8", title:"耐候與耐老化性", desc:"耐 UV、耐高溫與抗脆化能力。"},
+                        {code:"C9", title:"加工製程相容性", desc:"流動性、收縮率與現有模具之相容性。"}
+                    ],
+                    [
+                        {id: "Q13", left: "機械性質穩定度 (C7)", right: "耐候與耐老化性 (C8)"},
+                        {id: "Q14", left: "機械性質穩定度 (C7)", right: "加工製程相容性 (C9)"},
+                        {id: "Q15", left: "耐候與耐老化性 (C8)", right: "加工製程相容性 (C9)"}
+                    ]
+                );
+
+                renderAHPSection("第二層：【供應鏈風險】子準則", 
+                    [
+                        {code:"C10", title:"供貨韌性與MOQ", desc:"產能、交期及最小訂購量限制。"},
+                        {code:"C11", title:"品質一致性", desc:"批次間物性、色差與潔淨度的變異。"},
+                        {code:"C12", title:"認證完整性", desc:"PCF 證書、GRS 認證完整度。"}
+                    ],
+                    [
+                        {id: "Q16", left: "供貨韌性與 MOQ (C10)", right: "品質一致性 (C11)"},
+                        {id: "Q17", left: "供貨韌性與 MOQ (C10)", right: "認證完整性 (C12)"},
+                        {id: "Q18", left: "品質一致性 (C11)", right: "認證完整性 (C12)"}
+                    ]
+                );
+            </script>
+
+            <button type="submit" class="btn-submit" id="submitBtn">提交專家問卷</button>
+            <div class="footer">
+                &copy; 2026 萬能科技大學 精密機械與工業工程系
             </div>
-            <script>
-                renderQuestion('Q13', '', 'C7 機械性質', 'C8 耐候與耐老化');
-                renderQuestion('Q14', '', 'C7 機械性質', 'C9 加工製程相容');
-                renderQuestion('Q15', '', 'C8 耐候與耐老化', 'C9 加工製程相容');
-            </script>
-
-            <h2>第六部分：【供應鏈風險】構面下準則比較</h2>
-            <div class="definition-box">
-                <div class="criteria-item"><span class="criteria-code">C10 供貨韌性：</span>產能、交期與MOQ限制。</div>
-                <div class="criteria-item"><span class="criteria-code">C11 品質一致性：</span>批次間色差、物性變異控制。</div>
-                <div class="criteria-item"><span class="criteria-code">C12 認證完整性：</span>PCF證書、GRS認證完整度。</div>
-            </div>
-            <script>
-                renderQuestion('Q16', '', 'C10 供貨韌性', 'C11 品質一致性');
-                renderQuestion('Q17', '', 'C10 供貨韌性', 'C12 認證完整性');
-                renderQuestion('Q18', '', 'C11 品質一致性', 'C12 認證完整性');
-            </script>
-
-            <button type="submit" class="submit-btn" id="submitBtn">提交問卷</button>
         </form>
-
-        <div class="footer">
-            &copy; 2026 萬能科技大學 精密機械與工業工程系 | 問卷系統技術支援
-        </div>
     </div>
 
     <script>
-        // 設定您的 Google Apps Script URL (請在部署後替換此處)
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzHErX05iPrSSSznB5_CysLrAfDoIP_Fp2u5OJywJHFo4mpR-OIIuKOEencl3T7rK_HwQ/exec';
 
         document.getElementById('ahpForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-           
-
             const btn = document.getElementById('submitBtn');
             const loading = document.getElementById('loading');
             
+            if (!this.checkValidity()) {
+                alert("尚有題目未填答，請檢查是否所有欄位皆已完成。");
+                return;
+            }
+
             btn.disabled = true;
             loading.style.display = 'flex';
 
-            // 收集表單數據
             const formData = new FormData(this);
             const data = {};
             formData.forEach((value, key) => data[key] = value);
-            
-            // 加上時間戳記
             data.timestamp = new Date().toLocaleString();
 
-            // 使用 fetch 發送數據 (no-cors 模式)
             fetch(GOOGLE_SCRIPT_URL, {
                 method: 'POST',
                 body: JSON.stringify(data),
@@ -281,8 +490,14 @@
             })
             .then(() => {
                 loading.style.display = 'none';
-                alert('✅ 提交成功！非常感謝您的填答。');
-                window.location.reload();
+                document.body.innerHTML = `
+                    <div style="height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:var(--bg-color); text-align:center; padding:20px;">
+                        <div style="font-size:3rem; margin-bottom:20px;">🎉</div>
+                        <h2 style="font-family:'Noto Serif TC'; color:var(--primary-ink); margin-bottom:15px;">提交成功</h2>
+                        <p style="color:var(--secondary-ink);">感謝您的專業意見，這對本研究至關重要。</p>
+                        <button onclick="window.location.reload()" style="margin-top:40px; border:none; border-bottom:1px solid var(--primary-ink); background:transparent; cursor:pointer; color:var(--primary-ink);">返回首頁</button>
+                    </div>
+                `;
             })
             .catch(error => {
                 loading.style.display = 'none';
